@@ -2,6 +2,8 @@ name: CI Java - SonarQube Cloud
 
 on:
   push:
+  pull_request:
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
 permissions:
@@ -26,6 +28,9 @@ jobs:
 
       - name: Compilation et tests unitaires
         run: mvn -B clean verify
+
+      - name: Vérification du rapport JaCoCo
+        run: test -s target/site/jacoco/jacoco.xml
 
       - name: Analyse SonarQube Cloud
         env:
