@@ -46,6 +46,17 @@ public class TestTondeuse {
     }
 
     @Test
+    public void testStrategiePersonnaliseeInjectee() throws DeplacementException {
+        DeplacementRapide strategie = new DeplacementRapide();
+        Tondeuse tondeuse = new Tondeuse(5, 5, 1, 3, strategie, EAST);
+
+        assertSame(strategie, tondeuse.getStrategieDeplacement());
+        assertNull(tondeuse.getModeDeplacement());
+        new RobotManager(tondeuse).deplacement(A);
+        assertPosition(tondeuse, 3, 3, EAST);
+    }
+
+    @Test
     public void testChangementStrategiePendantExecution() throws DeplacementException {
         Tondeuse tondeuse = new Tondeuse(5, 5, 0, 1, EAST);
         RobotManager manager = new RobotManager(tondeuse);
@@ -102,6 +113,11 @@ public class TestTondeuse {
     @Test(expected = IllegalArgumentException.class)
     public void testModeNullInterdit() {
         new Tondeuse(5, 5, 1, 1, NORTH, null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testStrategiePersonnaliseeNullInterdite() {
+        new Tondeuse(5, 5, 1, 1, (strategie.StrategieDeplacement) null, NORTH);
     }
 
     private static void assertPosition(Tondeuse robot, int x, int y, enumerations.EDirection direction) {

@@ -30,6 +30,23 @@ public class Tondeuse implements IRobot {
         setModeDeplacement(modeDeplacement);
     }
 
+    /**
+     * Crée une tondeuse avec une stratégie fournie par l'appelant.
+     * Le mode est null tant qu'un mode prédéfini n'est pas sélectionné.
+     */
+    public Tondeuse(int lignes, int colonnes, int posX, int posY,
+                    StrategieDeplacement strategieDeplacement, EDirection sens) {
+        if (strategieDeplacement == null) {
+            throw new IllegalArgumentException("La stratégie de déplacement ne peut pas être null");
+        }
+        this.pelouse = new Grille(lignes, colonnes);
+        this.caseDepart = pelouse.getCase(posX, posY);
+        this.caseFinale = caseDepart;
+        this.sens = sens;
+        this.strategieDeplacement = strategieDeplacement;
+    }
+
+    /** Retourne le mode prédéfini, ou null si une stratégie personnalisée a été injectée. */
     public EModeDeplacement getModeDeplacement() {
         return modeDeplacement;
     }
