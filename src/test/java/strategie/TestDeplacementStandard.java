@@ -63,6 +63,16 @@ public class TestDeplacementStandard {
         strategie.deplacer(new Tondeuse(5, 5, 2, 2, NORTH), null);
     }
 
+    @Test(expected = IllegalArgumentException.class)
+    public void testAvancerSansOrientationInterdit() throws DeplacementException {
+        strategie.deplacer(new Tondeuse(5, 5, 2, 2, null), A);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testTournerSansOrientationInterdit() throws DeplacementException {
+        strategie.deplacer(new Tondeuse(5, 5, 2, 2, null), D);
+    }
+
     private void verifierAvance(EDirection sens, int x, int y) throws DeplacementException {
         Tondeuse robot = new Tondeuse(5, 5, 2, 2, sens);
         strategie.deplacer(robot, A);

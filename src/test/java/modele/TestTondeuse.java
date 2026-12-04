@@ -25,6 +25,19 @@ public class TestTondeuse {
     }
 
     @Test
+    public void testAccesEtRemplacementDeLaPelouse() {
+        Tondeuse tondeuse = new Tondeuse(5, 5, 1, 2, NORTH);
+        assertSame(tondeuse.getCaseDepart(), tondeuse.getCaseFinale());
+        assertSame(tondeuse.getCaseDepart(), tondeuse.getGrille().getCase(1, 2));
+        assertEquals("Ma position finale est X = 1, Y = 2 et je suis orientée : NORTH",
+                tondeuse.toString());
+
+        Grille nouvellePelouse = new Grille(3, 3);
+        tondeuse.setPelouse(nouvellePelouse);
+        assertSame(nouvellePelouse, tondeuse.getGrille());
+    }
+
+    @Test
     public void testUnAutreDeplacementTondeuse() throws DeplacementException {
         Tondeuse tondeuse = new Tondeuse(5, 5, 3, 3, EAST);
         RobotManager manager = new RobotManager(tondeuse);

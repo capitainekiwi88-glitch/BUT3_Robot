@@ -31,6 +31,19 @@ public class TestDrone {
     }
 
     @Test
+    public void testMiseAJourPositionOrientationEtEtat() {
+        drone.setPosition(3, 4, 2);
+        drone.setSens(EDirection.NORTH_WEST);
+        drone.setEtat(EEtatDrone.EN_VOL);
+
+        assertPosition(3, 4, 2);
+        assertEquals(EDirection.NORTH_WEST, drone.getSens());
+        assertEquals(EEtatDrone.EN_VOL, drone.getEtat());
+        assertEquals("Drone : X = 3, Y = 4, Z = 2, orientation : NORTH_WEST, état : EN_VOL",
+                drone.toString());
+    }
+
+    @Test
     public void testDecollage() throws DeplacementException {
         manager.deplacement(ECommandeDrone.DECOLLER);
         assertPosition(1, 2, 1);
@@ -91,6 +104,11 @@ public class TestDrone {
     @Test(expected = IllegalArgumentException.class)
     public void testOrientationObligatoire() {
         new Drone(perimetre, 0, 0, null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testNouvelleOrientationObligatoire() {
+        drone.setSens(null);
     }
 
     @Test(expected = IllegalArgumentException.class)
